@@ -1,4 +1,4 @@
-const SQUARE_COUNT = 50;
+const SQUARE_COUNT = 10;
 const firstSquare = document.querySelector("#square");
 const SPEED = 2;
 const TIMER_SPEED = 10; 
@@ -24,6 +24,14 @@ for (let i = 0; i < SQUARE_COUNT; i++){
     box.appendChild(square);
 };
 
+function changeColor() {
+    
+    let r = parseInt(Math.random() * 256);
+    let g = parseInt(Math.random() * 256);
+    let b = parseInt(Math.random() * 256);
+    box.style.borderColor = "rgb(" + r + "," + g + "," + b + ")";
+};
+
 Array.from(box.children).forEach(
     (element) => {
         let dx = SPEED * (Math.random() * 2-1);
@@ -33,9 +41,11 @@ Array.from(box.children).forEach(
         setInterval(() => {
             if( x <= 0 || x >= 450){
                 dx *= -1;
+                changeColor();
             };
             if( y <= 0 || y >= 350){
                 dy *= -1;
+                changeColor();
             };
             x = x + dx;
             y = y + dy;
