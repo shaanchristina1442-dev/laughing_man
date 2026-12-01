@@ -13,7 +13,18 @@ firstSquare.addEventListener("click", () => {
 });
 
 // all other squares
+
+
 let box = document.querySelector("#box");
+
+function mouseOver(event){
+    this.src = "Orochimaru.jpg";
+};
+
+function mouseOut(event){
+    this.src = "laughing_man.jpg";
+};
+
 for (let i = 0; i < SQUARE_COUNT; i++){
     let square = document.createElement("img");
     square.src = "laughing_man.jpg";
@@ -21,6 +32,9 @@ for (let i = 0; i < SQUARE_COUNT; i++){
     square.className = "square";
     square.style.left = "225px";
     square.style.top = "175px";
+
+    square.addEventListener("mouseover", mouseOver);
+    square.addEventListener("mouseout", mouseOut);
     box.appendChild(square);
 };
 
@@ -31,6 +45,7 @@ function changeColor() {
     let b = parseInt(Math.random() * 256);
     box.style.borderColor = "rgb(" + r + "," + g + "," + b + ")";
 };
+
 
 Array.from(box.children).forEach(
     (element) => {
