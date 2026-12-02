@@ -17,13 +17,27 @@ firstSquare.addEventListener("click", () => {
 
 let box = document.querySelector("#box");
 
-function mouseOver(event){
-    this.src = "Orochimaru.jpg";
+function mouseHover(event){
+
+    if(this.id === "square"){
+        if (event.type === "mouseover"){
+            this.style.backgroundColor = "green";
+        }
+        else{
+            this.style.backgroundColor = "red";
+        }
+    }
+    if (event.type === "mouseover"){
+        this.src = "Orochimaru.jpg";
+    }
+    else{
+        this.src = "laughing_man.jpg";
+    }
+
 };
 
-function mouseOut(event){
-    this.src = "laughing_man.jpg";
-};
+
+
 
 for (let i = 0; i < SQUARE_COUNT; i++){
     let square = document.createElement("img");
@@ -33,12 +47,14 @@ for (let i = 0; i < SQUARE_COUNT; i++){
     square.style.left = "225px";
     square.style.top = "175px";
 
-    square.addEventListener("mouseover", mouseOver);
-    square.addEventListener("mouseout", mouseOut);
+    square.addEventListener("mouseover", mouseHover);
+    square.addEventListener("mouseout", mouseHover);
+    firstSquare.addEventListener("mouseover", mouseHover);
+    firstSquare.addEventListener("mouseout", mouseHover);
     box.appendChild(square);
 };
 
-function changeColor() {
+function changeColor(event) {
     
     let r = parseInt(Math.random() * 256);
     let g = parseInt(Math.random() * 256);
@@ -48,24 +64,24 @@ function changeColor() {
 
 
 Array.from(box.children).forEach(
-    (element) => {
+    (event) => {
         let dx = SPEED * (Math.random() * 2-1);
         let dy = SPEED * (Math.random() * 2-1);
-        let x = parseInt(element.style.left);
-        let y = parseInt(element.style.top);
+        let x = parseInt(event.style.left);
+        let y = parseInt(event.style.top);
         setInterval(() => {
             if( x <= 0 || x >= 450){
                 dx *= -1;
-                changeColor();
+                changeColor(event);
             };
             if( y <= 0 || y >= 350){
                 dy *= -1;
-                changeColor();
+                changeColor(event);
             };
             x = x + dx;
             y = y + dy;
-            element.style.left = x + "px";
-            element.style.top = y + "px"; 
+            event.style.left = x + "px";
+            event.style.top = y + "px"; 
         }, TIMER_SPEED);
     }
 );
